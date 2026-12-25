@@ -1,24 +1,48 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My webpage</title>
+  <title>Brum in Relief: Birmingham's data as a landscape</title>
+  <meta name="description" content="Explore open data about Birmingham as a landscape. Compare wards and neighbourhoods with the West Midlands and England, then build your own dashboard.">
+  <meta name="theme-color" content="#2a1259">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232a1259'/%3E%3Cpath d='M5 25V17h6v8zM13 25V7h6v18z' fill='%23c9b3f3'/%3E%3Cpath d='M21 25V13h6v12z' fill='%23ffbe28'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("brum-theme"); } catch (e) { /* storage blocked */ }
+      document.documentElement.dataset.theme = t === "dark" || t === "light" ? t : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    })();
+  </script>
 </head>
 <body>
-  <header>
-    <h1>My webpage</h1>
+  <a class="skip" href="#app" onclick="document.getElementById('app').focus();return false">Skip to content</a>
+  <header class="site">
+    <a class="mark" href="#/">Brum in Relief</a>
+    <nav class="top" aria-label="Main">
+      <a href="#/" data-v="city">The city</a>
+      <a href="#/explore" data-v="explore">Explore</a>
+      <a href="#/place" data-v="place">Places</a>
+      <a href="#/build" data-v="build">Build your own</a>
+    </nav>
+    <button type="button" id="theme" class="quiet">Dark</button>
   </header>
-
-  <main>
-    <p>Your content goes here.</p>
-  </main>
-
-  <footer>
-    <p>Footer</p>
+  <main id="app" tabindex="-1"><noscript><p class="wrap">This page draws its maps and charts with JavaScript. Turn JavaScript on to use it.</p></noscript></main>
+  <footer class="site">
+    <p>Data from the <a href="https://cityobservatory.birmingham.gov.uk">Birmingham City Observatory</a> under the Open Government Licence v3.0, last collected on <span id="built"></span>.</p>
+    <p>An independent personal project, not made or endorsed by Birmingham City Council. <a href="#/about">About the data</a></p>
   </footer>
-
-  <script src="js/script.js" defer></script>
+  <dialog id="picker" aria-label="Choose a measure"></dialog>
+  <div id="toast" role="status"></div>
+  <script src="data/metrics.js"></script>
+  <script src="data/geo.js"></script>
+  <script src="js/vendor/earcut.min.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/relief.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/builder.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
